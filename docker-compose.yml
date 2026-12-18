@@ -4,7 +4,7 @@ services:
     container_name: us-china-society-300-sim
     restart: unless-stopped
     ports:
-      - "0.0.0.0:6173:6173"
+      - "0.0.0.0:13173:13173"
     deploy:
       resources:
         limits:

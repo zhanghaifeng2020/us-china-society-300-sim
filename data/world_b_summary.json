@@ -1,0 +1,902 @@
+{
+  "spearman_rank_corr_A_vs_B": 0.9872,
+  "variance_decomp_percentile_rank": {
+    "R2_algorithm_300": 0.7584,
+    "R2_origin_tier": 0.029,
+    "R2_interaction": 0.0519,
+    "R2_luck_and_macro": 0.1608
+  },
+  "variance_decomp_signed_log_nw": {
+    "R2_algorithm_300": 0.6667,
+    "R2_origin_tier": 0.0128,
+    "R2_interaction": 0.048,
+    "R2_luck_and_macro": 0.2725
+  },
+  "single_factor_R2_on_rank": {
+    "Origin(出身)": 0.029,
+    "C(资金分配)": 0.3924,
+    "W(职业引擎)": 0.2313,
+    "R(风险杠杆)": 0.0211,
+    "S(社交信用)": 0.0126
+  },
+  "worlds_b": [
+    {
+      "seed": 42,
+      "init_gini": 0.8979,
+      "final_gini": 0.8226,
+      "median_nw_real": 281450.0,
+      "mean_nw_real": 1972217.0,
+      "p90_real": 3783549.0,
+      "p99_real": 23585044.0,
+      "max_nw_real": 790223851.0,
+      "top1_wealth_share": 0.3677,
+      "top10_wealth_share": 0.6872,
+      "bottom50_wealth_share": 0.009,
+      "overall_bankruptcy_rate": 0.4193
+    },
+    {
+      "seed": 108,
+      "init_gini": 0.8975,
+      "final_gini": 0.8572,
+      "median_nw_real": 131717.0,
+      "mean_nw_real": 1382772.0,
+      "p90_real": 2333988.0,
+      "p99_real": 12370717.0,
+      "max_nw_real": 1256984610.0,
+      "top1_wealth_share": 0.4949,
+      "top10_wealth_share": 0.7449,
+      "bottom50_wealth_share": 0.0052,
+      "overall_bankruptcy_rate": 0.419
+    },
+    {
+      "seed": 2025,
+      "init_gini": 0.8972,
+      "final_gini": 0.8451,
+      "median_nw_real": 302113.0,
+      "mean_nw_real": 2504953.0,
+      "p90_real": 4246903.0,
+      "p99_real": 23230685.0,
+      "max_nw_real": 4005331905.0,
+      "top1_wealth_share": 0.4594,
+      "top10_wealth_share": 0.7259,
+      "bottom50_wealth_share": 0.0077,
+      "overall_bankruptcy_rate": 0.4297
+    },
+    {
+      "seed": 777,
+      "init_gini": 0.8986,
+      "final_gini": 0.8646,
+      "median_nw_real": 311351.0,
+      "mean_nw_real": 2954673.0,
+      "p90_real": 4172196.0,
+      "p99_real": 34580844.0,
+      "max_nw_real": 2845855768.0,
+      "top1_wealth_share": 0.4865,
+      "top10_wealth_share": 0.7682,
+      "bottom50_wealth_share": 0.0066,
+      "overall_bankruptcy_rate": 0.3973
+    },
+    {
+      "seed": 999,
+      "init_gini": 0.8977,
+      "final_gini": 0.859,
+      "median_nw_real": 517405.0,
+      "mean_nw_real": 3863503.0,
+      "p90_real": 5594106.0,
+      "p99_real": 47778026.0,
+      "max_nw_real": 3913805266.0,
+      "top1_wealth_share": 0.4721,
+      "top10_wealth_share": 0.7641,
+      "bottom50_wealth_share": 0.0092,
+      "overall_bankruptcy_rate": 0.3925
+    }
+  ],
+  "origin_tiers": [
+    {
+      "tier": "T1",
+      "name_zh": "底层负债",
+      "pop_share": 0.3,
+      "init_median": -11676.0,
+      "init_mean": -11682.0,
+      "final_median": 172064.0,
+      "final_mean": 1460598.0,
+      "top10_rate": 0.0563,
+      "top1_rate": 0.0026,
+      "top01_rate": 0.0002,
+      "bottom50_rate": 0.5424,
+      "bankruptcy_rate": 0.4575,
+      "avg_pct_rank": 46.5
+    },
+    {
+      "tier": "T2",
+      "name_zh": "普通工薪",
+      "pop_share": 0.4,
+      "init_median": 19811.0,
+      "init_mean": 19863.0,
+      "final_median": 222089.0,
+      "final_mean": 1511423.0,
+      "top10_rate": 0.0753,
+      "top1_rate": 0.0041,
+      "top01_rate": 0.0003,
+      "bottom50_rate": 0.5214,
+      "bankruptcy_rate": 0.4212,
+      "avg_pct_rank": 48.1
+    },
+    {
+      "tier": "T3",
+      "name_zh": "中产家庭",
+      "pop_share": 0.2,
+      "init_median": 119311.0,
+      "init_mean": 119509.0,
+      "final_median": 426483.0,
+      "final_mean": 2768362.0,
+      "top10_rate": 0.1199,
+      "top1_rate": 0.0097,
+      "top01_rate": 0.0014,
+      "bottom50_rate": 0.4648,
+      "bankruptcy_rate": 0.3656,
+      "avg_pct_rank": 52.6
+    },
+    {
+      "tier": "T4",
+      "name_zh": "富裕精英",
+      "pop_share": 0.08,
+      "init_median": 781190.0,
+      "init_mean": 779809.0,
+      "final_median": 1012444.0,
+      "final_mean": 5383571.0,
+      "top10_rate": 0.2447,
+      "top1_rate": 0.03,
+      "top01_rate": 0.0025,
+      "bottom50_rate": 0.369,
+      "bankruptcy_rate": 0.3252,
+      "avg_pct_rank": 61.2
+    },
+    {
+      "tier": "T5",
+      "name_zh": "顶豪金钥匙",
+      "pop_share": 0.02,
+      "init_median": 7373622.0,
+      "init_mean": 7440722.0,
+      "final_median": 3243514.0,
+      "final_mean": 25425839.0,
+      "top10_rate": 0.4727,
+      "top1_rate": 0.162,
+      "top01_rate": 0.016,
+      "bottom50_rate": 0.312,
+      "bankruptcy_rate": 0.336,
+      "avg_pct_rank": 69.6
+    }
+  ],
+  "cross_matrix": [
+    {
+      "tier_idx": 0,
+      "tier_zh": "T1 底层负债",
+      "band_idx": 0,
+      "band_zh": "顶级算法 (Top 20)",
+      "n": 1500,
+      "median_nw": 3352244.0,
+      "mean_nw": 6220977.0,
+      "top10_rate": 0.3627,
+      "top1_rate": 0.0107,
+      "bankruptcy_rate": 0.0013,
+      "avg_pct_rank": 83.9
+    },
+    {
+      "tier_idx": 0,
+      "tier_zh": "T1 底层负债",
+      "band_idx": 1,
+      "band_zh": "优秀算法 (21-60名)",
+      "n": 3000,
+      "median_nw": 2318984.0,
+      "mean_nw": 2917297.0,
+      "top10_rate": 0.1373,
+      "top1_rate": 0.004,
+      "bankruptcy_rate": 0.0263,
+      "avg_pct_rank": 79.4
+    },
+    {
+      "tier_idx": 0,
+      "tier_zh": "T1 底层负债",
+      "band_idx": 2,
+      "band_zh": "中等算法 (61-150名)",
+      "n": 6750,
+      "median_nw": 713381.0,
+      "mean_nw": 1284472.0,
+      "top10_rate": 0.0387,
+      "top1_rate": 0.0022,
+      "bankruptcy_rate": 0.0689,
+      "avg_pct_rank": 61.2
+    },
+    {
+      "tier_idx": 0,
+      "tier_zh": "T1 底层负债",
+      "band_idx": 3,
+      "band_zh": "偏弱算法 (151-240名)",
+      "n": 6750,
+      "median_nw": 5288.0,
+      "mean_nw": 916152.0,
+      "top10_rate": 0.0073,
+      "top1_rate": 0.0022,
+      "bankruptcy_rate": 0.7776,
+      "avg_pct_rank": 29.7
+    },
+    {
+      "tier_idx": 0,
+      "tier_zh": "T1 底层负债",
+      "band_idx": 4,
+      "band_zh": "毁灭算法 (后60名)",
+      "n": 4500,
+      "median_nw": -14769.0,
+      "mean_nw": -16470.0,
+      "top10_rate": 0.0,
+      "top1_rate": 0.0,
+      "bankruptcy_rate": 0.9996,
+      "avg_pct_rank": 15.3
+    },
+    {
+      "tier_idx": 1,
+      "tier_zh": "T2 普通工薪",
+      "band_idx": 0,
+      "band_zh": "顶级算法 (Top 20)",
+      "n": 2000,
+      "median_nw": 4168535.0,
+      "mean_nw": 6221331.0,
+      "top10_rate": 0.543,
+      "top1_rate": 0.021,
+      "bankruptcy_rate": 0.0025,
+      "avg_pct_rank": 88.3
+    },
+    {
+      "tier_idx": 1,
+      "tier_zh": "T2 普通工薪",
+      "band_idx": 1,
+      "band_zh": "优秀算法 (21-60名)",
+      "n": 4000,
+      "median_nw": 2538756.0,
+      "mean_nw": 3171453.0,
+      "top10_rate": 0.158,
+      "top1_rate": 0.005,
+      "bankruptcy_rate": 0.0163,
+      "avg_pct_rank": 81.3
+    },
+    {
+      "tier_idx": 1,
+      "tier_zh": "T2 普通工薪",
+      "band_idx": 2,
+      "band_zh": "中等算法 (61-150名)",
+      "n": 9000,
+      "median_nw": 818036.0,
+      "mean_nw": 1707594.0,
+      "top10_rate": 0.0494,
+      "top1_rate": 0.0044,
+      "bankruptcy_rate": 0.0242,
+      "avg_pct_rank": 63.3
+    },
+    {
+      "tier_idx": 1,
+      "tier_zh": "T2 普通工薪",
+      "band_idx": 3,
+      "band_zh": "偏弱算法 (151-240名)",
+      "n": 9000,
+      "median_nw": 7921.0,
+      "mean_nw": 509274.0,
+      "top10_rate": 0.0091,
+      "top1_rate": 0.0022,
+      "bankruptcy_rate": 0.712,
+      "avg_pct_rank": 30.8
+    },
+    {
+      "tier_idx": 1,
+      "tier_zh": "T2 普通工薪",
+      "band_idx": 4,
+      "band_zh": "毁灭算法 (后60名)",
+      "n": 6000,
+      "median_nw": -14345.0,
+      "mean_nw": 43736.0,
+      "top10_rate": 0.0022,
+      "top1_rate": 0.0002,
+      "bankruptcy_rate": 0.9898,
+      "avg_pct_rank": 15.7
+    },
+    {
+      "tier_idx": 2,
+      "tier_zh": "T3 中产家庭",
+      "band_idx": 0,
+      "band_zh": "顶级算法 (Top 20)",
+      "n": 1000,
+      "median_nw": 5618445.0,
+      "mean_nw": 11735812.0,
+      "top10_rate": 0.784,
+      "top1_rate": 0.049,
+      "bankruptcy_rate": 0.001,
+      "avg_pct_rank": 92.3
+    },
+    {
+      "tier_idx": 2,
+      "tier_zh": "T3 中产家庭",
+      "band_idx": 1,
+      "band_zh": "优秀算法 (21-60名)",
+      "n": 2000,
+      "median_nw": 2964794.0,
+      "mean_nw": 4004224.0,
+      "top10_rate": 0.255,
+      "top1_rate": 0.0085,
+      "bankruptcy_rate": 0.0595,
+      "avg_pct_rank": 84.1
+    },
+    {
+      "tier_idx": 2,
+      "tier_zh": "T3 中产家庭",
+      "band_idx": 2,
+      "band_zh": "中等算法 (61-150名)",
+      "n": 4500,
+      "median_nw": 1104460.0,
+      "mean_nw": 2508754.0,
+      "top10_rate": 0.0731,
+      "top1_rate": 0.0067,
+      "bankruptcy_rate": 0.0449,
+      "avg_pct_rank": 67.9
+    },
+    {
+      "tier_idx": 2,
+      "tier_zh": "T3 中产家庭",
+      "band_idx": 3,
+      "band_zh": "偏弱算法 (151-240名)",
+      "n": 4500,
+      "median_nw": 23099.0,
+      "mean_nw": 2122949.0,
+      "top10_rate": 0.0304,
+      "top1_rate": 0.0098,
+      "bankruptcy_rate": 0.5658,
+      "avg_pct_rank": 36.0
+    },
+    {
+      "tier_idx": 2,
+      "tier_zh": "T3 中产家庭",
+      "band_idx": 4,
+      "band_zh": "毁灭算法 (后60名)",
+      "n": 3000,
+      "median_nw": -11299.0,
+      "mean_nw": 312834.0,
+      "top10_rate": 0.013,
+      "top1_rate": 0.002,
+      "bankruptcy_rate": 0.872,
+      "avg_pct_rank": 20.2
+    },
+    {
+      "tier_idx": 3,
+      "tier_zh": "T4 富裕精英",
+      "band_idx": 0,
+      "band_zh": "顶级算法 (Top 20)",
+      "n": 400,
+      "median_nw": 7596175.0,
+      "mean_nw": 20214211.0,
+      "top10_rate": 0.8925,
+      "top1_rate": 0.1525,
+      "bankruptcy_rate": 0.02,
+      "avg_pct_rank": 93.8
+    },
+    {
+      "tier_idx": 3,
+      "tier_zh": "T4 富裕精英",
+      "band_idx": 1,
+      "band_zh": "优秀算法 (21-60名)",
+      "n": 800,
+      "median_nw": 3851911.0,
+      "mean_nw": 5553888.0,
+      "top10_rate": 0.4763,
+      "top1_rate": 0.0187,
+      "bankruptcy_rate": 0.12,
+      "avg_pct_rank": 87.4
+    },
+    {
+      "tier_idx": 3,
+      "tier_zh": "T4 富裕精英",
+      "band_idx": 2,
+      "band_zh": "中等算法 (61-150名)",
+      "n": 1800,
+      "median_nw": 1951506.0,
+      "mean_nw": 5011208.0,
+      "top10_rate": 0.2406,
+      "top1_rate": 0.0206,
+      "bankruptcy_rate": 0.1144,
+      "avg_pct_rank": 76.1
+    },
+    {
+      "tier_idx": 3,
+      "tier_zh": "T4 富裕精英",
+      "band_idx": 3,
+      "band_zh": "偏弱算法 (151-240名)",
+      "n": 1800,
+      "median_nw": 51926.0,
+      "mean_nw": 4519312.0,
+      "top10_rate": 0.095,
+      "top1_rate": 0.0306,
+      "bankruptcy_rate": 0.5206,
+      "avg_pct_rank": 43.2
+    },
+    {
+      "tier_idx": 3,
+      "tier_zh": "T4 富裕精英",
+      "band_idx": 4,
+      "band_zh": "毁灭算法 (后60名)",
+      "n": 1200,
+      "median_nw": -81.0,
+      "mean_nw": 2181412.0,
+      "top10_rate": 0.105,
+      "top1_rate": 0.01,
+      "bankruptcy_rate": 0.5867,
+      "avg_pct_rank": 37.4
+    },
+    {
+      "tier_idx": 4,
+      "tier_zh": "T5 顶豪金钥匙",
+      "band_idx": 0,
+      "band_zh": "顶级算法 (Top 20)",
+      "n": 100,
+      "median_nw": 19754144.0,
+      "mean_nw": 77572467.0,
+      "top10_rate": 0.85,
+      "top1_rate": 0.38,
+      "bankruptcy_rate": 0.05,
+      "avg_pct_rank": 94.8
+    },
+    {
+      "tier_idx": 4,
+      "tier_zh": "T5 顶豪金钥匙",
+      "band_idx": 1,
+      "band_zh": "优秀算法 (21-60名)",
+      "n": 200,
+      "median_nw": 9499210.0,
+      "mean_nw": 17315364.0,
+      "top10_rate": 0.765,
+      "top1_rate": 0.135,
+      "bankruptcy_rate": 0.165,
+      "avg_pct_rank": 92.3
+    },
+    {
+      "tier_idx": 4,
+      "tier_zh": "T5 顶豪金钥匙",
+      "band_idx": 2,
+      "band_zh": "中等算法 (61-150名)",
+      "n": 450,
+      "median_nw": 6600927.0,
+      "mean_nw": 32581143.0,
+      "top10_rate": 0.6333,
+      "top1_rate": 0.2267,
+      "bankruptcy_rate": 0.1822,
+      "avg_pct_rank": 85.8
+    },
+    {
+      "tier_idx": 4,
+      "tier_zh": "T5 顶豪金钥匙",
+      "band_idx": 3,
+      "band_zh": "偏弱算法 (151-240名)",
+      "n": 450,
+      "median_nw": 102488.0,
+      "mean_nw": 10635480.0,
+      "top10_rate": 0.2178,
+      "top1_rate": 0.0778,
+      "bankruptcy_rate": 0.4867,
+      "avg_pct_rank": 51.9
+    },
+    {
+      "tier_idx": 4,
+      "tier_zh": "T5 顶豪金钥匙",
+      "band_idx": 4,
+      "band_zh": "毁灭算法 (后60名)",
+      "n": 300,
+      "median_nw": 2789.0,
+      "mean_nw": 24903195.0,
+      "top10_rate": 0.2933,
+      "top1_rate": 0.1367,
+      "bankruptcy_rate": 0.55,
+      "avg_pct_rank": 48.5
+    }
+  ],
+  "showdown_facts": {
+    "T1_poor_with_Top5_alg": {
+      "desc": "底层负债起点(-$1万) + 全社会Top5顶级算法",
+      "median_nw": 2767106.0,
+      "mean_nw": 14123665.0,
+      "top10_rate": 0.4027,
+      "top1_rate": 0.0427,
+      "bankruptcy_rate": 0.0053
+    },
+    "T1_poor_with_Top20_alg": {
+      "desc": "底层负债起点(-$1万) + 全社会Top20算法",
+      "median_nw": 3352244.0,
+      "top10_rate": 0.3627,
+      "top1_rate": 0.0107,
+      "bankruptcy_rate": 0.0013
+    },
+    "T5_rich_with_C1_spender": {
+      "desc": "顶豪金钥匙($600万起步) + C1月光透支",
+      "median_nw": 36355.0,
+      "bottom50_fall_rate": 0.55,
+      "bankruptcy_rate": 0.49
+    },
+    "T5_rich_with_R3_allin": {
+      "desc": "顶豪金钥匙($600万起步) + R3激进梭哈",
+      "median_nw": 102692.0,
+      "bottom50_fall_rate": 0.552,
+      "bankruptcy_rate": 0.74
+    },
+    "T5_rich_with_W5_speculator": {
+      "desc": "顶豪金钥匙($600万起步) + W5灰区投机",
+      "median_nw": 11857.0,
+      "bottom50_fall_rate": 0.8167,
+      "bankruptcy_rate": 0.6267
+    },
+    "T5_rich_with_Top20_alg": {
+      "desc": "顶豪金钥匙($600万起步) + Top20顶级算法",
+      "median_nw": 19754144.0,
+      "mean_nw": 77572467.0,
+      "top10_rate": 0.85,
+      "top1_rate": 0.38
+    }
+  },
+  "top10_world_b_median": [
+    {
+      "b_rank_median": 1,
+      "a_rank_median": 4,
+      "code": "W3-R2-S3-C2",
+      "label_zh": "创业杠杆·理性杠杆·开放信用·极致省钱",
+      "b_median_nw": 6512136.983963195,
+      "a_median_nw": 7432706.022961993,
+      "b_top10_rate": 0.564,
+      "b_top1_rate": 0.22,
+      "b_bankruptcy_rate": 0.004
+    },
+    {
+      "b_rank_median": 2,
+      "a_rank_median": 1,
+      "code": "W3-R2-S3-C3",
+      "label_zh": "创业杠杆·理性杠杆·开放信用·技能复投",
+      "b_median_nw": 6115898.807922635,
+      "a_median_nw": 10780155.979100794,
+      "b_top10_rate": 0.6,
+      "b_top1_rate": 0.184,
+      "b_bankruptcy_rate": 0.028
+    },
+    {
+      "b_rank_median": 3,
+      "a_rank_median": 5,
+      "code": "W2-R2-S3-C3",
+      "label_zh": "专业深耕·理性杠杆·开放信用·技能复投",
+      "b_median_nw": 5684790.851968365,
+      "a_median_nw": 7033667.030857658,
+      "b_top10_rate": 0.884,
+      "b_top1_rate": 0.0,
+      "b_bankruptcy_rate": 0.008
+    },
+    {
+      "b_rank_median": 4,
+      "a_rank_median": 6,
+      "code": "W4-R2-S2-C3",
+      "label_zh": "资本套利·理性杠杆·熟人抱团·技能复投",
+      "b_median_nw": 5580566.340292409,
+      "a_median_nw": 6199191.85471295,
+      "b_top10_rate": 0.688,
+      "b_top1_rate": 0.044,
+      "b_bankruptcy_rate": 0.0
+    },
+    {
+      "b_rank_median": 5,
+      "a_rank_median": 8,
+      "code": "W2-R2-S2-C3",
+      "label_zh": "专业深耕·理性杠杆·熟人抱团·技能复投",
+      "b_median_nw": 5250336.435966894,
+      "a_median_nw": 5358928.100017777,
+      "b_top10_rate": 0.872,
+      "b_top1_rate": 0.0,
+      "b_bankruptcy_rate": 0.004
+    },
+    {
+      "b_rank_median": 6,
+      "a_rank_median": 2,
+      "code": "W4-R2-S3-C3",
+      "label_zh": "资本套利·理性杠杆·开放信用·技能复投",
+      "b_median_nw": 5212969.335872737,
+      "a_median_nw": 8548866.381940935,
+      "b_top10_rate": 0.628,
+      "b_top1_rate": 0.084,
+      "b_bankruptcy_rate": 0.004
+    },
+    {
+      "b_rank_median": 7,
+      "a_rank_median": 7,
+      "code": "W2-R2-S3-C4",
+      "label_zh": "专业深耕·理性杠杆·开放信用·资产复投",
+      "b_median_nw": 5040611.796665616,
+      "a_median_nw": 5985061.784827497,
+      "b_top10_rate": 0.644,
+      "b_top1_rate": 0.004,
+      "b_bankruptcy_rate": 0.008
+    },
+    {
+      "b_rank_median": 8,
+      "a_rank_median": 11,
+      "code": "W2-R2-S1-C3",
+      "label_zh": "专业深耕·理性杠杆·孤狼单干·技能复投",
+      "b_median_nw": 4874710.671738923,
+      "a_median_nw": 4880962.829247461,
+      "b_top10_rate": 0.784,
+      "b_top1_rate": 0.0,
+      "b_bankruptcy_rate": 0.0
+    },
+    {
+      "b_rank_median": 9,
+      "a_rank_median": 9,
+      "code": "W2-R1-S3-C3",
+      "label_zh": "专业深耕·保守避险·开放信用·技能复投",
+      "b_median_nw": 4620760.430144813,
+      "a_median_nw": 5266529.309345188,
+      "b_top10_rate": 0.748,
+      "b_top1_rate": 0.0,
+      "b_bankruptcy_rate": 0.0
+    },
+    {
+      "b_rank_median": 10,
+      "a_rank_median": 13,
+      "code": "W2-R2-S2-C4",
+      "label_zh": "专业深耕·理性杠杆·熟人抱团·资产复投",
+      "b_median_nw": 4528115.3463742295,
+      "a_median_nw": 4588086.316672746,
+      "b_top10_rate": 0.524,
+      "b_top1_rate": 0.0,
+      "b_bankruptcy_rate": 0.008
+    }
+  ],
+  "top10_t1_poor_comeback": [
+    {
+      "t1_rank_median": 1,
+      "a_rank_median": 5,
+      "code": "W2-R2-S3-C3",
+      "label_zh": "专业深耕·理性杠杆·开放信用·技能复投",
+      "t1_median_nw": 5288935.977075006,
+      "t1_top10_rate": 0.84,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 2,
+      "a_rank_median": 8,
+      "code": "W2-R2-S2-C3",
+      "label_zh": "专业深耕·理性杠杆·熟人抱团·技能复投",
+      "t1_median_nw": 4913117.912585158,
+      "t1_top10_rate": 0.8133333333333334,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 3,
+      "a_rank_median": 6,
+      "code": "W4-R2-S2-C3",
+      "label_zh": "资本套利·理性杠杆·熟人抱团·技能复投",
+      "t1_median_nw": 4388871.915094931,
+      "t1_top10_rate": 0.5066666666666667,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 4,
+      "a_rank_median": 11,
+      "code": "W2-R2-S1-C3",
+      "label_zh": "专业深耕·理性杠杆·孤狼单干·技能复投",
+      "t1_median_nw": 4352298.309199936,
+      "t1_top10_rate": 0.68,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 5,
+      "a_rank_median": 7,
+      "code": "W2-R2-S3-C4",
+      "label_zh": "专业深耕·理性杠杆·开放信用·资产复投",
+      "t1_median_nw": 4325943.627398922,
+      "t1_top10_rate": 0.52,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 6,
+      "a_rank_median": 13,
+      "code": "W2-R2-S2-C4",
+      "label_zh": "专业深耕·理性杠杆·熟人抱团·资产复投",
+      "t1_median_nw": 4217151.206452894,
+      "t1_top10_rate": 0.44,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 7,
+      "a_rank_median": 16,
+      "code": "W2-R2-S1-C4",
+      "label_zh": "专业深耕·理性杠杆·孤狼单干·资产复投",
+      "t1_median_nw": 3924147.1620221185,
+      "t1_top10_rate": 0.38666666666666666,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 8,
+      "a_rank_median": 9,
+      "code": "W2-R1-S3-C3",
+      "label_zh": "专业深耕·保守避险·开放信用·技能复投",
+      "t1_median_nw": 3832895.8078844193,
+      "t1_top10_rate": 0.4533333333333333,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 9,
+      "a_rank_median": 15,
+      "code": "W2-R1-S2-C3",
+      "label_zh": "专业深耕·保守避险·熟人抱团·技能复投",
+      "t1_median_nw": 3795643.0613911925,
+      "t1_top10_rate": 0.4,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    },
+    {
+      "t1_rank_median": 10,
+      "a_rank_median": 22,
+      "code": "W2-R1-S1-C3",
+      "label_zh": "专业深耕·保守避险·孤狼单干·技能复投",
+      "t1_median_nw": 3556342.2134021493,
+      "t1_top10_rate": 0.32,
+      "t1_top1_rate": 0.0,
+      "t1_bankruptcy_rate": 0.0
+    }
+  ],
+  "biggest_risers_in_world_b": [
+    {
+      "code": "W4-R2-S1-C1",
+      "label_zh": "资本套利·理性杠杆·孤狼单干·月光透支",
+      "a_rank_median": 299,
+      "b_rank_median": 238,
+      "rank_shift_a_to_b": 61,
+      "a_median_nw": -17475.74979357585,
+      "b_median_nw": -9606.58498226079
+    },
+    {
+      "code": "W4-R1-S3-C1",
+      "label_zh": "资本套利·保守避险·开放信用·月光透支",
+      "a_rank_median": 295,
+      "b_rank_median": 235,
+      "rank_shift_a_to_b": 60,
+      "a_median_nw": -16766.398293833394,
+      "b_median_nw": -8921.504070726216
+    },
+    {
+      "code": "W4-R1-S4-C5",
+      "label_zh": "资本套利·保守避险·精致利己·形象杠杆",
+      "a_rank_median": 297,
+      "b_rank_median": 239,
+      "rank_shift_a_to_b": 58,
+      "a_median_nw": -17222.54843346509,
+      "b_median_nw": -9716.921815116566
+    },
+    {
+      "code": "W4-R2-S3-C1",
+      "label_zh": "资本套利·理性杠杆·开放信用·月光透支",
+      "a_rank_median": 282,
+      "b_rank_median": 225,
+      "rank_shift_a_to_b": 57,
+      "a_median_nw": -15023.254165312374,
+      "b_median_nw": -7134.692850573507
+    },
+    {
+      "code": "W4-R2-S1-C5",
+      "label_zh": "资本套利·理性杠杆·孤狼单干·形象杠杆",
+      "a_rank_median": 290,
+      "b_rank_median": 241,
+      "rank_shift_a_to_b": 49,
+      "a_median_nw": -16319.57985129157,
+      "b_median_nw": -10013.624275959315
+    },
+    {
+      "code": "W4-R2-S4-C1",
+      "label_zh": "资本套利·理性杠杆·精致利己·月光透支",
+      "a_rank_median": 274,
+      "b_rank_median": 233,
+      "rank_shift_a_to_b": 41,
+      "a_median_nw": -14529.952209800584,
+      "b_median_nw": -8822.16175184877
+    },
+    {
+      "code": "W4-R1-S1-C1",
+      "label_zh": "资本套利·保守避险·孤狼单干·月光透支",
+      "a_rank_median": 296,
+      "b_rank_median": 263,
+      "rank_shift_a_to_b": 33,
+      "a_median_nw": -17212.79200841431,
+      "b_median_nw": -12289.41860818923
+    },
+    {
+      "code": "W3-R1-S2-C1",
+      "label_zh": "创业杠杆·保守避险·熟人抱团·月光透支",
+      "a_rank_median": 283,
+      "b_rank_median": 251,
+      "rank_shift_a_to_b": 32,
+      "a_median_nw": -15073.943881993258,
+      "b_median_nw": -11315.47362599488
+    }
+  ],
+  "biggest_fallers_in_world_b": [
+    {
+      "code": "W4-R2-S3-C5",
+      "label_zh": "资本套利·理性杠杆·开放信用·形象杠杆",
+      "a_rank_median": 106,
+      "b_rank_median": 181,
+      "rank_shift_a_to_b": -75,
+      "a_median_nw": 980425.7263682896,
+      "b_median_nw": 22004.169679134277
+    },
+    {
+      "code": "W4-R2-S2-C5",
+      "label_zh": "资本套利·理性杠杆·熟人抱团·形象杠杆",
+      "a_rank_median": 157,
+      "b_rank_median": 227,
+      "rank_shift_a_to_b": -70,
+      "a_median_nw": 200443.37873815,
+      "b_median_nw": -7349.993946650855
+    },
+    {
+      "code": "W1-R3-S4-C5",
+      "label_zh": "稳定打工·激进梭哈·精致利己·形象杠杆",
+      "a_rank_median": 241,
+      "b_rank_median": 279,
+      "rank_shift_a_to_b": -38,
+      "a_median_nw": -11857.136959005573,
+      "b_median_nw": -13933.67816940957
+    },
+    {
+      "code": "W3-R3-S2-C5",
+      "label_zh": "创业杠杆·激进梭哈·熟人抱团·形象杠杆",
+      "a_rank_median": 238,
+      "b_rank_median": 273,
+      "rank_shift_a_to_b": -35,
+      "a_median_nw": -11303.60152615758,
+      "b_median_nw": -12929.203991277911
+    },
+    {
+      "code": "W5-R1-S4-C1",
+      "label_zh": "灰区投机·保守避险·精致利己·月光透支",
+      "a_rank_median": 262,
+      "b_rank_median": 297,
+      "rank_shift_a_to_b": -35,
+      "a_median_nw": -13597.403342520982,
+      "b_median_nw": -17036.954764299764
+    },
+    {
+      "code": "W3-R2-S4-C1",
+      "label_zh": "创业杠杆·理性杠杆·精致利己·月光透支",
+      "a_rank_median": 237,
+      "b_rank_median": 271,
+      "rank_shift_a_to_b": -34,
+      "a_median_nw": -11055.074419412602,
+      "b_median_nw": -12891.571948019335
+    },
+    {
+      "code": "W1-R2-S2-C1",
+      "label_zh": "稳定打工·理性杠杆·熟人抱团·月光透支",
+      "a_rank_median": 245,
+      "b_rank_median": 275,
+      "rank_shift_a_to_b": -30,
+      "a_median_nw": -12530.794099929451,
+      "b_median_nw": -13108.45789598997
+    },
+    {
+      "code": "W3-R1-S3-C5",
+      "label_zh": "创业杠杆·保守避险·开放信用·形象杠杆",
+      "a_rank_median": 187,
+      "b_rank_median": 217,
+      "rank_shift_a_to_b": -30,
+      "a_median_nw": 15241.932613938156,
+      "b_median_nw": -2479.2540567235965
+    }
+  ]
+}

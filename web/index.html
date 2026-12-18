@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中美 300 种人生算法社会模拟器 · 在线交互 & 浏览器平行世界实验室</title>
+  <meta name="description" content="把 300 种人生算法放进美国与中国两套社会规则中模拟 30 万次 40 年完整人生，支持在线自测、300 种人格排行、中美规则全景对比，以及浏览器本地算力自定义改规则重跑平行世界。" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #16223b;
+      --border: #233252;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --us: #38bdf8;
+      --cn: #f59e0b;
+      --green: #34d399;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #111a2e 0%, #172542 55%, #1c1e3a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: 0.3px;
+    }
+    .title-block p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+    .badge.us { border-color: rgba(56, 189, 248, 0.45); color: var(--us); }
+    .badge.cn { border-color: rgba(245, 158, 11, 0.45); color: var(--cn); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 136px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: #1e2f52;
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .tester-layout { display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr); gap: 16px; }
+    .compare-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-2, .tester-layout, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      header { padding: 18px; }
+      .title-block h1 { font-size: 20px; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    .sub { color: var(--muted); font-size: 13px; margin-top: -4px; margin-bottom: 14px; }
+
+    .kpi-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
+    .kpi-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .dim-group { margin-bottom: 14px; }
+    .dim-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { border-color: #475569; color: #fff; }
+    .pill.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--us);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .compare-box {
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .compare-box.us { border-top: 3px solid var(--us); }
+    .compare-box.cn { border-top: 3px solid var(--cn); }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .metric-item {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid rgba(35, 50, 82, 0.8);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .metric-item .k { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .metric-item .v { font-size: 16.5px; font-weight: 800; margin-top: 4px; white-space: nowrap; }
+
+    .advice-list { display: grid; gap: 8px; margin-top: 10px; }
+    .advice-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #1d2d4e;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #263b66; }
+    .btn.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.amber {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      border-color: #f59e0b;
+    }
+    .btn.green {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border-color: #34d399;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+    .filter-bar input { min-width: 200px; flex: 1 1 200px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid rgba(35, 50, 82, 0.65);
+      white-space: nowrap;
+    }
+    th {
+      background: #15213a;
+      color: #cbd5e1;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: rgba(56, 189, 248, 0.08); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .tag-us { color: var(--us); font-weight: 700; }
+    .tag-cn { color: var(--cn); font-weight: 700; }
+    .tag-good { color: var(--green); font-weight: 700; }
+    .tag-bad { color: var(--red); font-weight: 700; }
+
+    .bar-track {
+      height: 8px;
+      background: #0b1222;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(35, 50, 82, 0.8);
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .chart-card img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      cursor: zoom-in;
+    }
+
+    .progress-outer {
+      width: 100%;
+      height: 12px;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.2s ease;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .sandbox-grid { grid-template-columns: 1fr; } }
+    .field {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+    .field select, .field input[type="number"] {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--us);
+      cursor: pointer;
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .download-banner {
+      background: linear-gradient(135deg, rgba(16, 36, 68, 0.9), rgba(25, 30, 56, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(35, 50, 82, 0.5);
+    }
+    footer a { color: var(--us); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-block">
+        <h1>中美 300 种人生算法社会模拟器</h1>
+        <p>5 职业 × 3 风险 × 4 社交 × 5 资金习惯 = 300 种人格 × 40 年（160 季度）中美对照社会演化实验</p>
+        <div class="badge-row">
+          <span class="badge ok">⚡ 浏览器本地算力 · 零服务器卡顿</span>
+          <span class="badge us" id="badge-lifetimes">基线实验：300,000 人次</span>
+          <span class="badge cn" id="badge-corr">中美算法相关性 r = 0.955</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn primary" href="./downloads/us_china_society_sim.zip" download>⬇️ 下载本地 Python 完整版</a>
+        <a class="btn" href="https://github.com/zhanghaifeng2020/us-china-society-300-sim" target="_blank" rel="noopener">⭐ GitHub 开源代码</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tester">🧭 测测我的人生算法</button>
+      <button class="tab-btn" data-tab="table">🏆 300 种算法排行榜</button>
+      <button class="tab-btn" data-tab="compare">🇺🇸 vs 🇨🇳 中美全景对比</button>
+      <button class="tab-btn" data-tab="charts">📊 三张高清实验图</button>
+      <button class="tab-btn" data-tab="sandbox">🧪 平行世界沙盒（自己改规则跑）</button>
+    </div>
+
+    <!-- TAB 1: SELF TESTER -->
+    <section id="tab-tester" class="tab-panel active">
+      <div class="tester-layout">
+        <div class="card">
+          <h2>第 1 步：拼出你的「人生算法」</h2>
+          <p class="sub">从下面 4 个维度各选 1 项，实时查看该策略在美国规则与中国规则下跑 40 年的真实结局。</p>
+
+          <div class="dim-group">
+            <div class="dim-title"><span>1. 职业与财富路径 (W)</span><span id="lbl-W" style="color:var(--us)"></span></div>
+            <div class="pill-row" id="pills-W"></div>
+          </div>
+          <div class="dim-group">
+            <div class="dim-title"><span>2. 风险与杠杆偏好 (R)</span><span id="lbl-R" style="color:var(--us)"></span></div>
+            <div class="pill-row" id="pills-R"></div>
+          </div>
+          <div class="dim-group">
+            <div class="dim-title"><span>3. 社交与信任策略 (S)</span><span id="lbl-S" style="color:var(--us)"></span></div>
+            <div class="pill-row" id="pills-S"></div>
+          </div>
+          <div class="dim-group">
+            <div class="dim-title"><span>4. 资金与消费习惯 (C)</span><span id="lbl-C" style="color:var(--us)"></span></div>
+            <div class="pill-row" id="pills-C"></div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn" id="btn-random">🎲 随机抽一个人生</button>
+            <button class="btn" id="btn-us-champ">🇺🇸 看美国冠军</button>
+            <button class="btn" id="btn-cn-champ">🇨🇳 看中国冠军</button>
+            <button class="btn" id="btn-t1-champ">🔥 看底层逆袭之王</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="selected-title">W2-R2-S3-C3</h2>
+          <p class="sub" id="selected-subtitle">加载中...</p>
+
+          <div class="compare-pair">
+            <div class="compare-box us">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--us); white-space:nowrap;">🇺🇸 美国规则（40年）</strong>
+                <span class="badge us" id="us-rank-badge">#- / 300</span>
+              </div>
+              <div class="metric-grid" id="us-metrics"></div>
+            </div>
+
+            <div class="compare-box cn">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--cn); white-space:nowrap;">🇨🇳 中国规则（40年）</strong>
+                <span class="badge cn" id="cn-rank-badge">#- / 300</span>
+              </div>
+              <div class="metric-grid" id="cn-metrics"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <h3>💡 如果你只改一个习惯，哪一招提分最快？</h3>
+            <div class="advice-list" id="upgrade-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEADERBOARD -->
+    <section id="tab-table" class="tab-panel">
+      <div class="card">
+        <h2>300 种人生算法全量对照排行榜</h2>
+        <p class="sub">点击任意一行，即可跳转回「算法自测器」查看该人格在中美两国的完整对比和升级建议。金额均为 PPP 等购买力实际值（25岁→65岁）。</p>
+
+        <div class="filter-bar">
+          <input type="text" id="q-search" placeholder="搜索编号或中文标签，例如 W2、创业、熟人、月光..." />
+          <select id="f-W"><option value="">全部职业 (W)</option></select>
+          <select id="f-R"><option value="">全部风险 (R)</option></select>
+          <select id="f-S"><option value="">全部社交 (S)</option></select>
+          <select id="f-C"><option value="">全部资金 (C)</option></select>
+          <select id="f-sort">
+            <option value="a_rank_median">按美国公平起点排名</option>
+            <option value="cn_a_rank">按中国公平起点排名</option>
+            <option value="b_rank_median">按美国真实贫富起点排名</option>
+            <option value="cn_b_rank">按中国真实贫富起点排名</option>
+            <option value="t1_rank_median">按美国底层逆袭排名</option>
+            <option value="cn_t1_rank">按中国底层逆袭排名</option>
+            <option value="rank_gain_in_cn_A_desc">按「去中国排名暴涨」排序</option>
+            <option value="rank_gain_in_cn_A_asc">按「去美国排名暴涨」排序</option>
+            <option value="a_top1_rate_desc">按美国进 Top 1% 概率</option>
+            <option value="cn_a_top1_desc">按中国进 Top 1% 概率</option>
+          </select>
+          <a class="btn" href="./assets/us_vs_china_300.csv" download>⬇️ 导出 CSV 表格</a>
+        </div>
+
+        <div class="table-wrap" style="max-height: 580px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>编码</th>
+                <th>人生算法组合</th>
+                <th class="num">美国A排名</th>
+                <th class="num">美国A中位净资产</th>
+                <th class="num">美国破产率</th>
+                <th class="num">中国A排名</th>
+                <th class="num">中国A中位净资产</th>
+                <th class="num">中国失信率</th>
+                <th class="num">中美排名差</th>
+                <th class="num">美国Top1%</th>
+                <th class="num">中国Top1%</th>
+              </tr>
+            </thead>
+            <tbody id="rank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: US VS CHINA OVERVIEW -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="grid-4" id="macro-kpis" style="margin-bottom:16px;"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>四大维度边际胜率对比（美国 vs 中国 · 世界A中位净资产）</h2>
+          <p class="sub">单位为等购买力 PPP 实际值（美国为美元，中国为等购买力单位，5 万同起点）。</p>
+          <div id="dim-compare-container"></div>
+        </div>
+
+        <div class="card">
+          <h2>世界 B（真实贫富起点）：5 大出身阶层中美对照</h2>
+          <p class="sub">比较 T1 底层负债到 T5 顶豪金钥匙，在中美两套规则下 40 年后的中位数与进入 Top 1% 的概率。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>出身阶层</th>
+                  <th class="num">美国终局中位</th>
+                  <th class="num">美国Top1%</th>
+                  <th class="num">中国终局中位</th>
+                  <th class="num">中国Top1%</th>
+                  <th class="num">中国失信率</th>
+                </tr>
+              </thead>
+              <tbody id="tier-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:18px;">📌 制度差异核心发现</h3>
+          <div style="font-size:13.5px; color:#cbd5e1; display:grid; gap:8px;">
+            <div>• <strong>人生算法决定力碾压出身</strong>：在美国，人生算法解释力占 <span id="vd-us-algo" class="tag-us">-</span>（纯出身占 <span id="vd-us-ori">-</span>）；在中国，算法解释力占 <span id="vd-cn-algo" class="tag-cn">-</span>（纯出身占 <span id="vd-cn-ori">-</span>）。</div>
+            <div>• <strong>中国托底更厚，美国上限更锋利</strong>：中国因普惠医保、低读研成本与稳就业，底层与专业中产抗打击能力显著更强；美国因个人破产重启、长牛复利与宽退出通道，顶层资本与陌生人创业爆发力更强。</div>
+            <div>• <strong>跨国铁律</strong>：无论中美，<strong>C3 技能复投</strong>稳居资金习惯第 1；而 <strong>C1 月光透支、W5 灰区投机、R3 激进梭哈、S4 精致利己、S1 孤狼单干</strong>一律垫底。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHARTS -->
+    <section id="tab-charts" class="tab-panel">
+      <div class="card">
+        <h2>三张高清实验全景图 & 原始数据下载</h2>
+        <p class="sub">点击图片可在新标签页查看大图，支持免费下载高清原图与 30 万次原始实验 CSV 表格。</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <a class="btn" href="./assets/us_vs_china_300.csv" download>⬇️ 下载中美300算法对照表 (CSV)</a>
+          <a class="btn" href="./assets/world_a_vs_b_300.csv" download>⬇️ 下载世界A vs B明细表 (CSV)</a>
+          <a class="btn" href="./assets/archetypes_300_results.csv" download>⬇️ 下载美国300算法表 (CSV)</a>
+        </div>
+
+        <div style="display:grid; gap:18px;">
+          <div class="chart-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <h3>1. 美国规则 vs 中国规则：300 种人全面大洗牌</h3>
+              <a class="btn" href="./assets/us_vs_china_comparison.png" download>⬇️ 下载原图</a>
+            </div>
+            <img id="img-us-cn" alt="中美对比全景图" />
+          </div>
+
+          <div class="chart-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <h3>2. 世界 A（公平起点）vs 世界 B（真实贫富起点）：出身 vs 算法</h3>
+              <a class="btn" href="./assets/world_a_vs_b_comparison.png" download>⬇️ 下载原图</a>
+            </div>
+            <img id="img-ab" alt="世界A vs B对比图" />
+          </div>
+
+          <div class="chart-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <h3>3. 美国 300 种算法全景 & 幸存者偏差</h3>
+              <a class="btn" href="./assets/overview_300_archetypes.png" download>⬇️ 下载原图</a>
+            </div>
+            <img id="img-us" alt="美国300算法全景图" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BROWSER LOCAL PARALLEL WORLD SANDBOX -->
+    <section id="tab-sandbox" class="tab-panel">
+      <div class="card">
+        <h2>🧪 浏览器本地平行世界实验室（无需安装 · 零服务器压力）</h2>
+        <p class="sub">
+          所有计算 <strong>100% 在你自己的手机 / 电脑浏览器内通过 Web Worker 实时完成</strong>，不消耗任何服务器算力、万人同时玩也绝不卡顿！你可以自由修改社会制度，亲自验证“如果改掉某一条规则，冠军会换成谁？”
+        </p>
+
+        <div class="preset-row">
+          <button class="btn" data-preset="us_std">🇺🇸 美国标准规则</button>
+          <button class="btn" data-preset="cn_std">🇨🇳 中国标准规则</button>
+          <button class="btn amber" data-preset="cn_ch7">💡 思想实验：中国引入个人破产？</button>
+          <button class="btn" data-preset="us_bear">📉 思想实验：美股长熊回报腰斩？</button>
+          <button class="btn" data-preset="high_cgtax">🏛️ 思想实验：资本利得税涨到 40%？</button>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="field">
+            <label for="sb-country">基础经济与宏观周期</label>
+            <select id="sb-country">
+              <option value="US">🇺🇸 美国宏观周期（慢牛低波 + 科技繁荣）</option>
+              <option value="CN">🇨🇳 中国宏观周期（高弹性牛短熊长 + 政策周期）</option>
+            </select>
+            <div class="hint">决定通胀、无风险利率、股市波动结构与个税起征点。</div>
+          </div>
+
+          <div class="field">
+            <label for="sb-world">起跑线设置</label>
+            <select id="sb-world">
+              <option value="A">世界 A：绝对公平起点（每人 25 岁同握 5 万）</option>
+              <option value="B" selected>世界 B：真实 5 阶层贫富起点（负债 -1 万 → 顶豪 600 万）</option>
+            </select>
+            <div class="hint">选世界 B 可同时实时测出「人生算法 vs 投胎出身」解释力！</div>
+          </div>
+
+          <div class="field">
+            <label for="sb-bankruptcy">债务破产机制</label>
+            <select id="sb-bankruptcy">
+              <option value="chapter7">美式 Chapter 7（个人破产一键清零重启）</option>
+              <option value="blacklist">中式失信限高（60% 连带债务 + 4 年禁贷/限高 + 扣划 30%）</option>
+            </select>
+            <div class="hint">对创业杠杆 (W3) 与激进梭哈 (R3) 影响极其剧烈。</div>
+          </div>
+
+          <div class="field">
+            <label for="sb-safety">医疗大病 & 就业安全托底</label>
+            <select id="sb-safety">
+              <option value="us">低托底（美式自由裁员 + 高医疗账单 + 高读研学费）</option>
+              <option value="cn">高托底（中式稳就业 + 普惠医保 + 低读研学费）</option>
+            </select>
+            <div class="hint">影响底层与专业中产抗风险底线。</div>
+          </div>
+
+          <div class="field">
+            <label for="sb-social">社会信任结构</label>
+            <select id="sb-social">
+              <option value="us">开放信用主导（S3 陌生人协作上限更高）</option>
+              <option value="cn">强关系熟人加成（S2 熟人抱团与面子杠杆显著增强）</option>
+            </select>
+            <div class="hint">决定 S2 熟人抱团 vs S3 开放信用谁更占优。</div>
+          </div>
+
+          <div class="field">
+            <label for="sb-agents">单次模拟规模 & 随机种子</label>
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:8px;">
+              <select id="sb-agents">
+                <option value="10">极速 3,000 人（约 0.2s）</option>
+                <option value="30" selected>推荐 9,000 人（约 0.6s）</option>
+                <option value="50">完整单世界 15,000 人（约 1.2s）</option>
+              </select>
+              <input type="number" id="sb-seed" value="2026" min="1" max="999999" title="随机种子" />
+            </div>
+            <div class="hint">改任意整数种子即可开启一条全新的 40 年历史线。</div>
+          </div>
+
+          <div class="field">
+            <label><span>权益市场年化回报倍率</span><span id="lbl-eq-mult" class="tag-us">1.00×</span></label>
+            <input type="range" id="sb-eq-mult" min="0.5" max="1.5" step="0.05" value="1.0" />
+            <div class="hint">0.5× = 长期熊市；1.0× = 正常历史；1.5× = 超级大牛市</div>
+          </div>
+
+          <div class="field">
+            <label><span>创业融资 & 退出通道强度</span><span id="lbl-vc-mult" class="tag-us">1.00×</span></label>
+            <input type="range" id="sb-vc-mult" min="0.5" max="1.5" step="0.05" value="1.0" />
+            <div class="hint">控制 VC 资金池大小、爆发概率与 IPO/并购退出率</div>
+          </div>
+
+          <div class="field">
+            <label><span>资本利得 / 股权退出税率</span><span id="lbl-cg-tax" class="tag-us">19%</span></label>
+            <input type="range" id="sb-cg-tax" min="10" max="45" step="1" value="19" />
+            <div class="hint">试试拉到 40%，看看贫富基尼系数会不会真的明显缩小！</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn primary" id="btn-sb-run">🚀 立即在我设备本地模拟 40 年</button>
+          <button class="btn" id="btn-sb-rand-seed">🎲 随机换一个平行世界种子</button>
+          <span id="sb-status" style="font-size:13.5px; color:var(--muted);">就绪：点击按钮即可用你自己的设备算力秒出结果</span>
+        </div>
+        <div class="progress-outer"><div class="progress-inner" id="sb-progress"></div></div>
+
+        <div id="sb-results" style="display:none; margin-top:16px;">
+          <div class="grid-4" id="sb-kpis" style="margin-bottom:16px;"></div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0; background:var(--panel-2);">
+              <h3>🏆 你创造的平行世界 · 稳赢冠军榜 Top 10</h3>
+              <p class="sub" id="sb-top-sub"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>名次</th>
+                      <th>人生算法</th>
+                      <th class="num">40年中位净资产</th>
+                      <th class="num">Top1%</th>
+                      <th class="num">破产/失信</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sb-top-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0; background:var(--panel-2);">
+              <h3>📊 四大维度胜率 & 出身对照（本次平行世界）</h3>
+              <div id="sb-dims-box"></div>
+              <div id="sb-tiers-box" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-banner">
+          <div>
+            <strong style="font-size:15px;">📦 想跑完整 300,000 / 600,000 人次高清出图，或者魔改 Python 底层源码？</strong>
+            <div style="font-size:13px; color:var(--muted); margin-top:4px;">
+              完整开源、完全免费（MIT 协议）。下载压缩包解压后，Mac 双击 <code>start_mac.command</code>、Windows 双击 <code>start_windows.bat</code> 即可在本地独立运行。
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn green" href="./downloads/us_china_society_sim.zip" download>⬇️ 一键下载完整本地版 (3.2 MB)</a>
+            <a class="btn" href="https://github.com/zhanghaifeng2020/us-china-society-300-sim" target="_blank" rel="noopener">⭐ GitHub 仓库</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      中美 300 种人生算法社会模拟器 · 纯开源可复现计算社会学实验 ·
+      <a href="https://github.com/zhanghaifeng2020/us-china-society-300-sim" target="_blank" rel="noopener">GitHub 开源免费下载</a>
+      ｜ <a href="./downloads/us_china_society_sim.zip" download>本地 Python 完整包 (ZIP)</a>
+    </footer>
+  </div>
+
+  <script>
+    const DIMS = {
+      W: [
+        { code: "W1", name: "稳定打工", desc: "稳健岗位/国企体制" },
+        { code: "W2", name: "专业深耕", desc: "高薪专业技能/医生律师工程师" },
+        { code: "W3", name: "创业杠杆", desc: "创办企业/股权爆发" },
+        { code: "W4", name: "资本套利", desc: "职业投资/资金复利" },
+        { code: "W5", name: "灰区投机", desc: "高风险投机/擦边博弈" },
+      ],
+      R: [
+        { code: "R1", name: "保守避险", desc: "零或低杠杆，严控回撤" },
+        { code: "R2", name: "理性杠杆", desc: "适度良性负债，控制风险" },
+        { code: "R3", name: "激进梭哈", desc: "高杠杆集中押注" },
+      ],
+      S: [
+        { code: "S1", name: "孤狼单干", desc: "极少协作，纯靠自己" },
+        { code: "S2", name: "熟人抱团", desc: "强关系小圈子/宗族互助" },
+        { code: "S3", name: "开放信用", desc: "陌生人高信任协作网络" },
+        { code: "S4", name: "精致利己", desc: "短期占便宜，易失声誉" },
+      ],
+      C: [
+        { code: "C1", name: "月光透支", desc: "消费信贷拉满，几乎不储蓄" },
+        { code: "C2", name: "极致省钱", desc: "极高储蓄率，偏好安全现金" },
+        { code: "C3", name: "技能复投", desc: "持续投资能力/认知/护城河" },
+        { code: "C4", name: "资产复投", desc: "纪律定投生息资产与股权" },
+        { code: "C5", name: "形象杠杆", desc: "重视体面门面，撬动社交机会" },
+      ],
+    };
+
+    let DATA = null;
+    let BY_CODE = {};
+    let SEL = { W: "W2", R: "R2", S: "S3", C: "C3" };
+    let worker = null;
+
+    function fmtMoney(v, prefix = "$") {
+      if (v === null || v === undefined || Number.isNaN(v)) return "-";
+      const sign = v < 0 ? "-" : "";
+      const a = Math.abs(v);
+      if (a >= 1e8) return `${sign}${prefix}${(a / 1e8).toFixed(2)}亿`;
+      if (a >= 1e4) return `${sign}${prefix}${(a / 1e4).toFixed(1)}万`;
+      return `${sign}${prefix}${Math.round(a).toLocaleString()}`;
+    }
+    function fmtPct(v, digits = 1) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "-";
+      return `${(v * 100).toFixed(digits)}%`;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function buildPills() {
+      for (const dim of ["W", "R", "S", "C"]) {
+        const box = document.getElementById("pills-" + dim);
+        box.innerHTML = "";
+        const selEl = document.getElementById("f-" + dim);
+        while (selEl.options.length > 1) selEl.remove(1);
+
+        for (const item of DIMS[dim]) {
+          const b = document.createElement("button");
+          b.className = "pill";
+          b.dataset.dim = dim;
+          b.dataset.code = item.code;
+          b.title = item.desc;
+          b.textContent = `${item.code} ${item.name}`;
+          b.addEventListener("click", () => {
+            SEL[dim] = item.code;
+            renderTester();
+          });
+          box.appendChild(b);
+
+          const opt = document.createElement("option");
+          opt.value = item.code;
+          opt.textContent = `${item.code} ${item.name}`;
+          selEl.appendChild(opt);
+        }
+      }
+    }
+
+    function renderTester() {
+      for (const dim of ["W", "R", "S", "C"]) {
+        const cur = DIMS[dim].find((x) => x.code === SEL[dim]);
+        document.getElementById("lbl-" + dim).textContent = cur ? `${cur.code} · ${cur.desc}` : "";
+        document.querySelectorAll(`#pills-${dim} .pill`).forEach((p) => {
+          p.classList.toggle("selected", p.dataset.code === SEL[dim]);
+        });
+      }
+
+      const code = `${SEL.W}-${SEL.R}-${SEL.S}-${SEL.C}`;
+      const row = BY_CODE[code];
+      if (!row) return;
+
+      document.getElementById("selected-title").textContent = `${row.code} · ${row.label_zh}`;
+      const shift = row.rank_gain_in_cn_A;
+      const shiftDesc =
+        shift > 15
+          ? `这套算法在中国规则下如鱼得水（排名比美国高出 +${shift} 名）`
+          : shift < -15
+          ? `这套算法在美国规则下优势更大（美国排名比中国高出 +${Math.abs(shift)} 名）`
+          : `这套算法在中美两套规则下表现非常接近（排名差 ${shift >= 0 ? "+" : ""}${shift} 名）`;
+      document.getElementById("selected-subtitle").textContent = shiftDesc;
+
+      document.getElementById("us-rank-badge").textContent = `世界A #${row.a_rank_median} / 300`;
+      document.getElementById("cn-rank-badge").textContent = `世界A #${row.cn_a_rank} / 300`;
+
+      document.getElementById("us-metrics").innerHTML = `
+        <div class="metric-item"><div class="k">世界A 公平起点中位净资产</div><div class="v tag-us">${fmtMoney(row.a_median_nw, "$")}</div></div>
+        <div class="metric-item"><div class="k">世界B 真实分化中位（排名）</div><div class="v">${fmtMoney(row.b_median_nw, "$")} <small style="color:var(--muted)">#${row.b_rank_median}</small></div></div>
+        <div class="metric-item"><div class="k">T1 底层负债起点中位（排名）</div><div class="v">${fmtMoney(row.t1_median_nw, "$")} <small style="color:var(--muted)">#${row.t1_rank_median}</small></div></div>
+        <div class="metric-item"><div class="k">进入 Top 10% / Top 1%</div><div class="v">${fmtPct(row.a_top10_rate)} / <span class="tag-good">${fmtPct(row.a_top1_rate)}</span></div></div>
+        <div class="metric-item"><div class="k">40 年曾破产比例（世界A）</div><div class="v ${row.a_bankruptcy_rate > 0.2 ? "tag-bad" : "tag-good"}">${fmtPct(row.a_bankruptcy_rate)}</div></div>
+        <div class="metric-item"><div class="k">最高单人天花板（世界A）</div><div class="v">${fmtMoney(row.a_max_nw, "$")}</div></div>
+      `;
+
+      document.getElementById("cn-metrics").innerHTML = `
+        <div class="metric-item"><div class="k">世界A 公平起点中位净资产</div><div class="v tag-cn">${fmtMoney(row.cn_a_median, "¥")}</div></div>
+        <div class="metric-item"><div class="k">世界B 真实分化中位（排名）</div><div class="v">${fmtMoney(row.cn_b_median, "¥")} <small style="color:var(--muted)">#${row.cn_b_rank}</small></div></div>
+        <div class="metric-item"><div class="k">T1 底层负债起点中位（排名）</div><div class="v">${fmtMoney(row.cn_t1_median, "¥")} <small style="color:var(--muted)">#${row.cn_t1_rank}</small></div></div>
+        <div class="metric-item"><div class="k">进入 Top 10% / Top 1%</div><div class="v">${fmtPct(row.cn_a_top10)} / <span class="tag-good">${fmtPct(row.cn_a_top1)}</span></div></div>
+        <div class="metric-item"><div class="k">40 年失信限高比例（世界A）</div><div class="v ${row.cn_a_bk > 0.15 ? "tag-bad" : "tag-good"}">${fmtPct(row.cn_a_bk)}</div></div>
+        <div class="metric-item"><div class="k">世界A 群体均值（PPP）</div><div class="v">${fmtMoney(row.cn_a_mean, "¥")}</div></div>
+      `;
+
+      const upgrades = [];
+      for (const dim of ["W", "R", "S", "C"]) {
+        for (const opt of DIMS[dim]) {
+          if (opt.code === SEL[dim]) continue;
+          const candSel = { ...SEL, [dim]: opt.code };
+          const cand = BY_CODE[`${candSel.W}-${candSel.R}-${candSel.S}-${candSel.C}`];
+          if (!cand) continue;
+          const avgGain = ((row.a_rank_median - cand.a_rank_median) + (row.cn_a_rank - cand.cn_a_rank)) / 2;
+          if (avgGain > 0) {
+            upgrades.push({
+              dim,
+              from: SEL[dim],
+              to: opt.code,
+              toName: opt.name,
+              cand,
+              avgGain,
+              usGain: row.a_rank_median - cand.a_rank_median,
+              cnGain: row.cn_a_rank - cand.cn_a_rank,
+            });
+          }
+        }
+      }
+      upgrades.sort((a, b) => b.avgGain - a.avgGain);
+      const listEl = document.getElementById("upgrade-list");
+      listEl.innerHTML = "";
+      if (upgrades.length === 0) {
+        listEl.innerHTML = `<div class="advice-item"><span>🏆 这套组合已经是中美双料顶级策略！单改任何一个维度都很难再明显拉高排名。</span></div>`;
+      } else {
+        for (const u of upgrades.slice(0, 3)) {
+          const div = document.createElement("div");
+          div.className = "advice-item";
+          div.innerHTML = `
+            <div>
+              把 <strong>${u.from}</strong> 升级为 <strong class="tag-good">${u.to} ${u.toName}</strong>：
+              美国排名 <strong>#${row.a_rank_median} → #${u.cand.a_rank_median}</strong>（${u.usGain >= 0 ? "+" : ""}${u.usGain}），
+              中国排名 <strong>#${row.cn_a_rank} → #${u.cand.cn_a_rank}</strong>（${u.cnGain >= 0 ? "+" : ""}${u.cnGain}）
+            </div>
+            <button class="btn" style="padding:5px 10px; font-size:12px;">一键试换</button>
+          `;
+          div.querySelector("button").addEventListener("click", () => {
+            SEL[u.dim] = u.to;
+            renderTester();
+          });
+          listEl.appendChild(div);
+        }
+      }
+    }
+
+    function renderTable() {
+      if (!DATA) return;
+      const q = document.getElementById("q-search").value.trim().toLowerCase();
+      const fw = document.getElementById("f-W").value;
+      const fr = document.getElementById("f-R").value;
+      const fs = document.getElementById("f-S").value;
+      const fc = document.getElementById("f-C").value;
+      const sortKey = document.getElementById("f-sort").value;
+
+      let rows = DATA.archetypes.filter((r) => {
+        if (fw && r.W_code !== fw) return false;
+        if (fr && r.R_code !== fr) return false;
+        if (fs && r.S_code !== fs) return false;
+        if (fc && r.C_code !== fc) return false;
+        if (q && !(r.code.toLowerCase().includes(q) || r.label_zh.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const sorters = {
+        a_rank_median: (a, b) => a.a_rank_median - b.a_rank_median,
+        cn_a_rank: (a, b) => a.cn_a_rank - b.cn_a_rank,
+        b_rank_median: (a, b) => a.b_rank_median - b.b_rank_median,
+        cn_b_rank: (a, b) => a.cn_b_rank - b.cn_b_rank,
+        t1_rank_median: (a, b) => a.t1_rank_median - b.t1_rank_median,
+        cn_t1_rank: (a, b) => a.cn_t1_rank - b.cn_t1_rank,
+        rank_gain_in_cn_A_desc: (a, b) => b.rank_gain_in_cn_A - a.rank_gain_in_cn_A,
+        rank_gain_in_cn_A_asc: (a, b) => a.rank_gain_in_cn_A - b.rank_gain_in_cn_A,
+        a_top1_rate_desc: (a, b) => b.a_top1_rate - a.a_top1_rate,
+        cn_a_top1_desc: (a, b) => b.cn_a_top1 - a.cn_a_top1,
+      };
+      rows.sort(sorters[sortKey] || sorters.a_rank_median);
+
+      const tbody = document.getElementById("rank-tbody");
+      tbody.innerHTML = rows
+        .map((r) => {
+          const diff = r.rank_gain_in_cn_A;
+          const diffCls = diff > 0 ? "tag-cn" : diff < 0 ? "tag-us" : "";
+          return `
+            <tr class="clickable" data-code="${r.code}">
+              <td><strong>${r.code}</strong></td>
+              <td>${r.label_zh}</td>
+              <td class="num tag-us">#${r.a_rank_median}</td>
+              <td class="num">${fmtMoney(r.a_median_nw, "$")}</td>
+              <td class="num ${r.a_bankruptcy_rate > 0.25 ? "tag-bad" : ""}">${fmtPct(r.a_bankruptcy_rate)}</td>
+              <td class="num tag-cn">#${r.cn_a_rank}</td>
+              <td class="num">${fmtMoney(r.cn_a_median, "¥")}</td>
+              <td class="num ${r.cn_a_bk > 0.2 ? "tag-bad" : ""}">${fmtPct(r.cn_a_bk)}</td>
+              <td class="num ${diffCls}">${diff > 0 ? "+" : ""}${diff}</td>
+              <td class="num">${fmtPct(r.a_top1_rate)}</td>
+              <td class="num">${fmtPct(r.cn_a_top1)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const [W, R, S, C] = tr.dataset.code.split("-");
+          SEL = { W, R, S, C };
+          renderTester();
+          document.querySelector('.tab-btn[data-tab="tester"]').click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderOverview() {
+      if (!DATA) return;
+      const sc = DATA.us_cn_summary || {};
+      const sb = DATA.us_b_summary || {};
+      const sa = DATA.us_a_summary || {};
+
+      const usAlgoShare = sc.us_vd_B ? sc.us_vd_B.R2_algorithm_300 : 0.7584;
+      const cnAlgoShare = sc.cn_vd_B ? sc.cn_vd_B.R2_algorithm_300 : 0.7861;
+      const usOriShare = sc.us_vd_B ? sc.us_vd_B.R2_origin_tier : 0.029;
+      const cnOriShare = sc.cn_vd_B ? sc.cn_vd_B.R2_origin_tier : 0.0147;
+      const usLuckShare = sc.us_vd_B ? sc.us_vd_B.R2_luck_and_macro : 0.1608;
+      const cnLuckShare = sc.cn_vd_B ? sc.cn_vd_B.R2_luck_and_macro : 0.1669;
+
+      const usGiniA = sa.worlds ? sa.worlds.reduce((s, w) => s + w.gini, 0) / sa.worlds.length : 0.83;
+      const cnGiniA = sc.cn_worlds_A ? sc.cn_worlds_A.reduce((s, w) => s + w.gini, 0) / sc.cn_worlds_A.length : 0.81;
+
+      document.getElementById("badge-lifetimes").textContent = `基线实验：${(DATA.meta.total_lifetimes_4worlds || 300000).toLocaleString()} 人次`;
+      document.getElementById("badge-corr").textContent = `中美算法相关性 r = ${(sc.corr_us_vs_cn_A || 0.955).toFixed(3)}`;
+
+      document.getElementById("macro-kpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">总模拟人生样本（4大平行世界）</div>
+          <div class="kpi-val">${(DATA.meta.total_lifetimes_4worlds || 300000).toLocaleString()}</div>
+          <div class="kpi-note">中美各跑 公平起点A + 真实分化B</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">美国：人生算法 vs 投胎出身解释力</div>
+          <div class="kpi-val tag-us">${fmtPct(usAlgoShare)} vs ${fmtPct(usOriShare)}</div>
+          <div class="kpi-note">宏观与运气占 ${fmtPct(usLuckShare)}，算法远大于出身</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">中国：人生算法 vs 投胎出身解释力</div>
+          <div class="kpi-val tag-cn">${fmtPct(cnAlgoShare)} vs ${fmtPct(cnOriShare)}</div>
+          <div class="kpi-note">宏观与运气占 ${fmtPct(cnLuckShare)}，托底越厚算法权重越高</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">公平起点 40 年后基尼系数</div>
+          <div class="kpi-val">${usGiniA.toFixed(2)} <small style="color:var(--muted)">vs</small> ${cnGiniA.toFixed(2)}</div>
+          <div class="kpi-note">美国规则分化更陡，中国规则分布更稳</div>
+        </div>
+      `;
+
+      document.getElementById("vd-us-algo").textContent = fmtPct(usAlgoShare);
+      document.getElementById("vd-us-ori").textContent = fmtPct(usOriShare);
+      document.getElementById("vd-cn-algo").textContent = fmtPct(cnAlgoShare);
+      document.getElementById("vd-cn-ori").textContent = fmtPct(cnOriShare);
+
+      const dimBox = document.getElementById("dim-compare-container");
+      dimBox.innerHTML = "";
+      const dimTitles = { W_code: "职业路径 (W)", R_code: "风险偏好 (R)", S_code: "社交策略 (S)", C_code: "资金习惯 (C)" };
+      for (const key of ["W_code", "R_code", "S_code", "C_code"]) {
+        const usRows = (sc.us_dim_A && sc.us_dim_A[key]) || (sa.dimensions && sa.dimensions[key]) || [];
+        const cnRows = (sc.cn_dim_A && sc.cn_dim_A[key]) || [];
+        const maxVal = Math.max(
+          1,
+          ...usRows.map((x) => Math.max(0, x.median_nw || 0)),
+          ...cnRows.map((x) => Math.max(0, x.median_nw || 0))
+        );
+        const sec = document.createElement("div");
+        sec.style.marginBottom = "16px";
+        sec.innerHTML = `<h3>${dimTitles[key]}</h3>`;
+        for (let i = 0; i < usRows.length; i++) {
+          const u = usRows[i];
+          const c = cnRows[i] || {};
+          const uw = Math.max(2, (Math.max(0, u.median_nw) / maxVal) * 100);
+          const cw = Math.max(2, (Math.max(0, c.median_nw || 0) / maxVal) * 100);
+          sec.innerHTML += `
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
+                <span><strong>${u.code} ${u.name_zh}</strong></span>
+                <span><span class="tag-us">美 ${fmtMoney(u.median_nw, "$")}</span> ｜ <span class="tag-cn">中 ${fmtMoney(c.median_nw, "¥")}</span></span>
+              </div>
+              <div class="bar-track" style="height:7px; margin-bottom:3px;"><div class="bar-fill" style="width:${uw}%; background:var(--us);"></div></div>
+              <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${cw}%; background:var(--cn);"></div></div>
+            </div>
+          `;
+        }
+        dimBox.appendChild(sec);
+      }
+
+      const usTiers = sc.us_tiers_B || sb.origin_tiers || [];
+      const cnTiers = sc.cn_tiers_B || [];
+      document.getElementById("tier-tbody").innerHTML = usTiers
+        .map((ut, idx) => {
+          const ct = cnTiers[idx] || {};
+          return `
+            <tr>
+              <td><strong>${ut.tier} ${ut.name_zh}</strong></td>
+              <td class="num tag-us">${fmtMoney(ut.final_median, "$")}</td>
+              <td class="num">${fmtPct(ut.top1_rate, 2)}</td>
+              <td class="num tag-cn">${fmtMoney(ct.final_median, "¥")}</td>
+              <td class="num">${fmtPct(ct.top1_rate, 2)}</td>
+              <td class="num">${fmtPct(ct.bk_rate, 1)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const setImg = (id, fn) => {
+        const el = document.getElementById(id);
+        const src = `./assets/${fn}`;
+        el.src = src;
+        el.onclick = () => window.open(src, "_blank");
+      };
+      setImg("img-us-cn", "us_vs_china_comparison.png");
+      setImg("img-ab", "world_a_vs_b_comparison.png");
+      setImg("img-us", "overview_300_archetypes.png");
+    }
+
+    async function loadAllData() {
+      const res = await fetch("./assets/baseline_data.json");
+      DATA = await res.json();
+      BY_CODE = {};
+      for (const r of DATA.archetypes) BY_CODE[r.code] = r;
+      renderTester();
+      renderTable();
+      renderOverview();
+    }
+
+    // Quick preset buttons (Tab 1)
+    document.getElementById("btn-random").addEventListener("click", () => {
+      if (!DATA || !DATA.archetypes.length) return;
+      const r = DATA.archetypes[Math.floor(Math.random() * DATA.archetypes.length)];
+      SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
+      renderTester();
+    });
+    document.getElementById("btn-us-champ").addEventListener("click", () => {
+      const r = DATA.archetypes.find((x) => x.a_rank_median === 1) || DATA.archetypes[0];
+      SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
+      renderTester();
+    });
+    document.getElementById("btn-cn-champ").addEventListener("click", () => {
+      const r = DATA.archetypes.find((x) => x.cn_a_rank === 1) || DATA.archetypes[0];
+      SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
+      renderTester();
+    });
+    document.getElementById("btn-t1-champ").addEventListener("click", () => {
+      const r = DATA.archetypes.find((x) => x.cn_t1_rank === 1) || DATA.archetypes[0];
+      SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
+      renderTester();
+    });
+
+    // Filters (Tab 2)
+    ["q-search", "f-W", "f-R", "f-S", "f-C", "f-sort"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderTable);
+      document.getElementById(id).addEventListener("change", renderTable);
+    });
+
+    // ========================================================
+    // TAB 5: BROWSER WEB WORKER PARALLEL WORLD SANDBOX
+    // ========================================================
+    const SB_PRESETS = {
+      us_std: { country: "US", worldMode: "B", bankruptcyMode: "chapter7", safetyNetLevel: "us", socialMode: "us", eq: 1.0, vc: 1.0, cg: 19 },
+      cn_std: { country: "CN", worldMode: "B", bankruptcyMode: "blacklist", safetyNetLevel: "cn", socialMode: "cn", eq: 1.0, vc: 1.0, cg: 20 },
+      cn_ch7: { country: "CN", worldMode: "B", bankruptcyMode: "chapter7", safetyNetLevel: "cn", socialMode: "cn", eq: 1.0, vc: 1.15, cg: 20 },
+      us_bear: { country: "US", worldMode: "B", bankruptcyMode: "chapter7", safetyNetLevel: "us", socialMode: "us", eq: 0.5, vc: 0.85, cg: 19 },
+      high_cgtax: { country: "US", worldMode: "B", bankruptcyMode: "chapter7", safetyNetLevel: "us", socialMode: "us", eq: 1.0, vc: 1.0, cg: 40 },
+    };
+
+    function syncRangeLabels() {
+      document.getElementById("lbl-eq-mult").textContent = `${parseFloat(document.getElementById("sb-eq-mult").value).toFixed(2)}×`;
+      document.getElementById("lbl-vc-mult").textContent = `${parseFloat(document.getElementById("sb-vc-mult").value).toFixed(2)}×`;
+      document.getElementById("lbl-cg-tax").textContent = `${document.getElementById("sb-cg-tax").value}%`;
+    }
+    ["sb-eq-mult", "sb-vc-mult", "sb-cg-tax"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", syncRangeLabels);
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = SB_PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("sb-country").value = p.country;
+        document.getElementById("sb-world").value = p.worldMode;
+        document.getElementById("sb-bankruptcy").value = p.bankruptcyMode;
+        document.getElementById("sb-safety").value = p.safetyNetLevel;
+        document.getElementById("sb-social").value = p.socialMode;
+        document.getElementById("sb-eq-mult").value = p.eq;
+        document.getElementById("sb-vc-mult").value = p.vc;
+        document.getElementById("sb-cg-tax").value = p.cg;
+        syncRangeLabels();
+      });
+    });
+
+    document.getElementById("btn-sb-rand-seed").addEventListener("click", () => {
+      document.getElementById("sb-seed").value = Math.floor(Math.random() * 90000) + 100;
+    });
+
+    function renderSandboxResult(res) {
+      const cfg = res.config;
+      const ms = res.macroSummary;
+      const cur = cfg.country === "CN" ? "¥" : "$";
+      const bkLbl = cfg.bankruptcyMode === "blacklist" ? "失信限高率" : "破产率";
+
+      document.getElementById("sb-results").style.display = "block";
+
+      const vdCard = res.vd
+        ? `<div class="kpi-card">
+             <div class="kpi-label">本次实验：人生算法 vs 出身解释力</div>
+             <div class="kpi-val tag-good">${fmtPct(res.vd.R2_algorithm_300)} vs ${fmtPct(res.vd.R2_origin_tier)}</div>
+             <div class="kpi-note">运气与宏观占 ${fmtPct(res.vd.R2_luck_and_macro)}</div>
+           </div>`
+        : `<div class="kpi-card">
+             <div class="kpi-label">40 年后 Top 1% 门槛（PPP）</div>
+             <div class="kpi-val tag-good">${fmtMoney(ms.p99_nw, cur)}</div>
+             <div class="kpi-note">Top 10% 门槛：${fmtMoney(ms.p90_nw, cur)}</div>
+           </div>`;
+
+      document.getElementById("sb-kpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">本地计算规模 & 耗时</div>
+          <div class="kpi-val tag-us">${cfg.totalAgents.toLocaleString()} 人 · ${(res.elapsedMs / 1000).toFixed(2)}s</div>
+          <div class="kpi-note">种子 #${cfg.seed} ｜ 100% 在你设备运行</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">40 年后基尼系数（贫富分化）</div>
+          <div class="kpi-val tag-cn">${ms.gini.toFixed(3)}</div>
+          <div class="kpi-note">Top 1% 占有全社会 ${fmtPct(ms.top1_share)} 财富</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全社会中位净资产 & ${bkLbl}</div>
+          <div class="kpi-val">${fmtMoney(ms.median_nw, cur)}</div>
+          <div class="kpi-note">40 年曾触发${bkLbl}：${fmtPct(ms.bk_rate)}</div>
+        </div>
+        ${vdCard}
+      `;
+
+      document.getElementById("sb-top-sub").textContent =
+        `${cfg.country === "CN" ? "🇨🇳 中国宏观" : "🇺🇸 美国宏观"} · 世界${cfg.worldMode} · ` +
+        `${cfg.bankruptcyMode === "blacklist" ? "失信限高制" : "个人破产重启"} · 股市${cfg.equityReturnMult.toFixed(2)}× · 资本税${Math.round(cfg.cgTaxRate * 100)}%`;
+
+      document.getElementById("sb-top-tbody").innerHTML = res.top10
+        .map((r) => `
+          <tr class="clickable" data-sb-code="${r.code}">
+            <td><strong>#${r.rank_median}</strong></td>
+            <td><strong>${r.code}</strong> <span style="color:var(--muted)">${r.label_zh}</span></td>
+            <td class="num ${cfg.country === "CN" ? "tag-cn" : "tag-us"}">${fmtMoney(r.median_nw, cur)}</td>
+            <td class="num">${fmtPct(r.top1_rate)}</td>
+            <td class="num ${r.bk_rate > 0.2 ? "tag-bad" : ""}">${fmtPct(r.bk_rate)}</td>
+          </tr>
+        `)
+        .join("");
+
+      document.querySelectorAll("#sb-top-tbody tr").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const [W, R, S, C] = tr.dataset.sbCode.split("-");
+          SEL = { W, R, S, C };
+          renderTester();
+          document.querySelector('.tab-btn[data-tab="tester"]').click();
+        });
+      });
+
+      // Dimension breakdown
+      const dimBox = document.getElementById("sb-dims-box");
+      dimBox.innerHTML = "";
+      const names = { W: "职业路径 (W)", R: "风险偏好 (R)", S: "社交策略 (S)", C: "资金习惯 (C)" };
+      for (const k of ["W", "R", "S", "C"]) {
+        const rows = res.dims[k];
+        const maxV = Math.max(1, ...rows.map((x) => Math.max(0, x.median_nw)));
+        const sec = document.createElement("div");
+        sec.style.marginBottom = "12px";
+        sec.innerHTML = `<div style="font-size:13px; font-weight:700; color:#cbd5e1; margin-bottom:6px;">${names[k]}</div>`;
+        for (const r of rows) {
+          const w = Math.max(2, (Math.max(0, r.median_nw) / maxV) * 100);
+          sec.innerHTML += `
+            <div style="margin-bottom:6px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                <span>${r.code} ${r.name_zh}</span>
+                <span><strong>${fmtMoney(r.median_nw, cur)}</strong> <span style="color:var(--muted)">(${bkLbl} ${fmtPct(r.bk_rate)})</span></span>
+              </div>
+              <div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:${w}%; background:${cfg.country === "CN" ? "var(--cn)" : "var(--us)"};"></div></div>
+            </div>
+          `;
+        }
+        dimBox.appendChild(sec);
+      }
+
+      const tierBox = document.getElementById("sb-tiers-box");
+      if (res.tiers) {
+        tierBox.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:#cbd5e1; margin-bottom:6px;">5 大出身阶层 40 年结局（世界 B）</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>阶层</th><th class="num">终局中位</th><th class="num">Top1%</th><th class="num">${bkLbl}</th></tr></thead>
+              <tbody>
+                ${res.tiers.map((t) => `
+                  <tr>
+                    <td><strong>${t.tier} ${t.name_zh}</strong></td>
+                    <td class="num">${fmtMoney(t.final_median, cur)}</td>
+                    <td class="num">${fmtPct(t.top1_rate, 2)}</td>
+                    <td class="num">${fmtPct(t.bk_rate)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        tierBox.innerHTML = "";
+      }
+    }
+
+    document.getElementById("btn-sb-run").addEventListener("click", () => {
+      const btn = document.getElementById("btn-sb-run");
+      const st = document.getElementById("sb-status");
+      const bar = document.getElementById("sb-progress");
+
+      const payload = {
+        country: document.getElementById("sb-country").value,
+        worldMode: document.getElementById("sb-world").value,
+        bankruptcyMode: document.getElementById("sb-bankruptcy").value,
+        safetyNetLevel: document.getElementById("sb-safety").value,
+        socialMode: document.getElementById("sb-social").value,
+        agentsPerArch: parseInt(document.getElementById("sb-agents").value, 10) || 30,
+        seed: parseInt(document.getElementById("sb-seed").value, 10) || 2026,
+        equityReturnMult: parseFloat(document.getElementById("sb-eq-mult").value) || 1.0,
+        startupExitMult: parseFloat(document.getElementById("sb-vc-mult").value) || 1.0,
+        cgTaxRate: (parseFloat(document.getElementById("sb-cg-tax").value) || 19) / 100.0,
+      };
+
+      if (worker) {
+        worker.terminate();
+      }
+      worker = new Worker("./sim_worker.js");
+      btn.disabled = true;
+      bar.style.width = "6%";
+      st.textContent = `正在你本机浏览器中模拟 ${payload.agentsPerArch * 300} 人的 40 年人生...`;
+      st.style.color = "var(--us)";
+
+      worker.onmessage = (e) => {
+        const msg = e.data;
+        if (msg.type === "progress") {
+          bar.style.width = `${msg.progress}%`;
+          st.textContent = `本地计算中：已演进至第 ${msg.year} 年 / 40 年...`;
+        } else if (msg.type === "done") {
+          bar.style.width = "100%";
+          btn.disabled = false;
+          st.textContent = `✅ 模拟完成！共计算 ${msg.result.config.totalAgents.toLocaleString()} 人 × 40 年，仅用 ${(msg.result.elapsedMs / 1000).toFixed(2)} 秒（0 服务器消耗）`;
+          st.style.color = "var(--green)";
+          renderSandboxResult(msg.result);
+        } else if (msg.type === "error") {
+          btn.disabled = false;
+          st.textContent = `❌ 计算出错：${msg.message}`;
+          st.style.color = "var(--red)";
+        }
+      };
+      worker.onerror = (err) => {
+        btn.disabled = false;
+        st.textContent = `❌ Web Worker 错误：${err.message || "无法加载引擎"}`;
+        st.style.color = "var(--red)";
+      };
+      worker.postMessage(payload);
+    });
+
+    buildPills();
+    syncRangeLabels();
+    loadAllData();
+  </script>
+</body>
+</html>

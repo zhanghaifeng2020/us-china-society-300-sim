@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="us" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cn" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded dark slate badge with subtle border -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#334155" stroke-width="2.5"/>
+  <!-- Subtle horizontal baseline ticks -->
+  <line x1="12" y1="48" x2="52" y2="48" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- US trajectory curve (sky blue, sharp compounding upside) -->
+  <path d="M13 46 C 23 44, 30 33, 38 24 S 47 14, 51 13" fill="none" stroke="url(#us)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- China trajectory curve (amber gold, steady resilient climb) -->
+  <path d="M13 43 C 22 36, 30 35, 38 28 S 46 25, 51 22" fill="none" stroke="url(#cn)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Shared origin dot (25yo starting line) -->
+  <circle cx="13" cy="44.5" r="3.8" fill="#f8fafc"/>
+  <!-- End milestone nodes (65yo outcomes) -->
+  <circle cx="51" cy="13" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="51" cy="22" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+</svg>

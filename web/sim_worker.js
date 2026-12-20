@@ -38,7 +38,7 @@ const TIER_META = [
 ];
 
 function createRNG(seed) {
-  let a = (seed >>> 0) || 42;
+  let a = Number.isFinite(seed) ? seed >>> 0 : 42;
   let hasSpare = false;
   let spare = 0;
 
@@ -231,13 +231,19 @@ function runSimulation(cfg) {
   const country = cfg.country === "CN" ? "CN" : "US";
   const isCN = country === "CN";
   const worldMode = cfg.worldMode === "B" ? "B" : "A";
-  const agentsPerArch = clamp(parseInt(cfg.agentsPerArch, 10) || 20, 10, 50);
-  const seed = parseInt(cfg.seed, 10) || 42;
+  const parsedAgents = Number(cfg.agentsPerArch);
+  const parsedSeed = Number(cfg.seed);
+  const parsedEq = Number(cfg.equityReturnMult);
+  const parsedExit = Number(cfg.startupExitMult);
+  const parsedCg = Number(cfg.cgTaxRate);
+
+  const agentsPerArch = clamp(Number.isFinite(parsedAgents) ? Math.trunc(parsedAgents) : 20, 10, 50);
+  const seed = Number.isFinite(parsedSeed) ? Math.trunc(parsedSeed) : 42;
   const bankruptcyMode = cfg.bankruptcyMode || (isCN ? "blacklist" : "chapter7");
-  const equityReturnMult = clamp(parseFloat(cfg.equityReturnMult) || 1.0, 0.4, 1.8);
-  const startupExitMult = clamp(parseFloat(cfg.startupExitMult) || 1.0, 0.4, 1.8);
+  const equityReturnMult = clamp(Number.isFinite(parsedEq) ? parsedEq : 1.0, 0.4, 1.8);
+  const startupExitMult = clamp(Number.isFinite(parsedExit) ? parsedExit : 1.0, 0.4, 1.8);
   const safetyNetLevel = cfg.safetyNetLevel || (isCN ? "cn" : "us");
-  const cgTaxRate = clamp(parseFloat(cfg.cgTaxRate) || (isCN ? 0.2 : 0.19), 0.05, 0.45);
+  const cgTaxRate = clamp(Number.isFinite(parsedCg) ? parsedCg : isCN ? 0.2 : 0.19, 0.0, 0.45);
   const socialMode = cfg.socialMode || (isCN ? "cn" : "us");
 
   const useBlacklist = bankruptcyMode === "blacklist";

@@ -695,7 +695,7 @@
                 <option value="30" selected>推荐 9,000 人（约 0.6s）</option>
                 <option value="50">完整单世界 15,000 人（约 1.2s）</option>
               </select>
-              <input type="number" id="sb-seed" value="2026" min="1" max="999999" title="随机种子" />
+              <input type="number" id="sb-seed" value="2026" min="0" max="999999" title="随机种子" />
             </div>
             <div class="hint">改任意整数种子即可开启一条全新的 40 年历史线。</div>
           </div>
@@ -765,7 +765,7 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn green" href="./downloads/us_china_society_sim.zip" download>⬇️ 一键下载完整本地版 (3.2 MB)</a>
+            <a class="btn green" href="./downloads/us_china_society_sim.zip" download>⬇️ 一键下载完整本地版 (6.1 MB)</a>
             <a class="btn" href="https://github.com/zhanghaifeng2020/us-china-society-300-sim" target="_blank" rel="noopener">⭐ GitHub 仓库</a>
           </div>
         </div>
@@ -1120,9 +1120,10 @@
         })
         .join("");
 
+      const ver = DATA.meta && DATA.meta.chart_version ? `?v=${DATA.meta.chart_version}` : "";
       const setImg = (id, fn) => {
         const el = document.getElementById(id);
-        const src = `./assets/${fn}`;
+        const src = `./assets/${fn}${ver}`;
         el.src = src;
         el.onclick = () => window.open(src, "_blank");
       };
@@ -1132,33 +1133,41 @@
     }
 
     async function loadAllData() {
-      const res = await fetch("./assets/baseline_data.json");
-      DATA = await res.json();
-      BY_CODE = {};
-      for (const r of DATA.archetypes) BY_CODE[r.code] = r;
-      renderTester();
-      renderTable();
-      renderOverview();
+      try {
+        const res = await fetch("./assets/baseline_data.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+        BY_CODE = {};
+        for (const r of DATA.archetypes) BY_CODE[r.code] = r;
+        renderTester();
+        renderTable();
+        renderOverview();
+      } catch (err) {
+        document.getElementById("selected-subtitle").textContent = `基线数据加载失败：${err.message || err}`;
+      }
     }
 
     // Quick preset buttons (Tab 1)
     document.getElementById("btn-random").addEventListener("click", () => {
-      if (!DATA || !DATA.archetypes.length) return;
+      if (!DATA || !DATA.archetypes || !DATA.archetypes.length) return;
       const r = DATA.archetypes[Math.floor(Math.random() * DATA.archetypes.length)];
       SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
       renderTester();
     });
     document.getElementById("btn-us-champ").addEventListener("click", () => {
+      if (!DATA || !DATA.archetypes || !DATA.archetypes.length) return;
       const r = DATA.archetypes.find((x) => x.a_rank_median === 1) || DATA.archetypes[0];
       SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
       renderTester();
     });
     document.getElementById("btn-cn-champ").addEventListener("click", () => {
+      if (!DATA || !DATA.archetypes || !DATA.archetypes.length) return;
       const r = DATA.archetypes.find((x) => x.cn_a_rank === 1) || DATA.archetypes[0];
       SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
       renderTester();
     });
     document.getElementById("btn-t1-champ").addEventListener("click", () => {
+      if (!DATA || !DATA.archetypes || !DATA.archetypes.length) return;
       const r = DATA.archetypes.find((x) => x.cn_t1_rank === 1) || DATA.archetypes[0];
       SEL = { W: r.W_code, R: r.R_code, S: r.S_code, C: r.C_code };
       renderTester();
@@ -1329,17 +1338,23 @@
       const st = document.getElementById("sb-status");
       const bar = document.getElementById("sb-progress");
 
+      const rawAgents = parseInt(document.getElementById("sb-agents").value, 10);
+      const rawSeed = parseInt(document.getElementById("sb-seed").value, 10);
+      const rawEq = parseFloat(document.getElementById("sb-eq-mult").value);
+      const rawVc = parseFloat(document.getElementById("sb-vc-mult").value);
+      const rawCg = parseFloat(document.getElementById("sb-cg-tax").value);
+
       const payload = {
         country: document.getElementById("sb-country").value,
         worldMode: document.getElementById("sb-world").value,
         bankruptcyMode: document.getElementById("sb-bankruptcy").value,
         safetyNetLevel: document.getElementById("sb-safety").value,
         socialMode: document.getElementById("sb-social").value,
-        agentsPerArch: parseInt(document.getElementById("sb-agents").value, 10) || 30,
-        seed: parseInt(document.getElementById("sb-seed").value, 10) || 2026,
-        equityReturnMult: parseFloat(document.getElementById("sb-eq-mult").value) || 1.0,
-        startupExitMult: parseFloat(document.getElementById("sb-vc-mult").value) || 1.0,
-        cgTaxRate: (parseFloat(document.getElementById("sb-cg-tax").value) || 19) / 100.0,
+        agentsPerArch: Number.isFinite(rawAgents) ? rawAgents : 30,
+        seed: Number.isFinite(rawSeed) ? rawSeed : 2026,
+        equityReturnMult: Number.isFinite(rawEq) ? rawEq : 1.0,
+        startupExitMult: Number.isFinite(rawVc) ? rawVc : 1.0,
+        cgTaxRate: (Number.isFinite(rawCg) ? rawCg : 19) / 100.0,
       };
 
       if (worker) {

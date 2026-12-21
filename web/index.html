@@ -769,7 +769,7 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn green" href="./downloads/us_china_society_sim.zip" download>⬇️ 一键下载完整本地版 (6.1 MB)</a>
+            <a class="btn green" href="./downloads/us_china_society_sim.zip" download>⬇️ 一键下载完整本地版 (7.2 MB)</a>
           </div>
         </div>
       </div>
@@ -1125,9 +1125,16 @@
       const ver = DATA.meta && DATA.meta.chart_version ? `?v=${DATA.meta.chart_version}` : "";
       const setImg = (id, fn) => {
         const el = document.getElementById(id);
-        const src = `./assets/${fn}${ver}`;
-        el.src = src;
-        el.onclick = () => window.open(src, "_blank");
+        const webpSrc = `./assets/${fn.replace(/\.png$/i, ".webp")}${ver}`;
+        const pngSrc = `./assets/${fn}${ver}`;
+        el.loading = "lazy";
+        el.decoding = "async";
+        el.onerror = () => {
+          el.onerror = null;
+          el.src = pngSrc;
+        };
+        el.src = webpSrc;
+        el.onclick = () => window.open(pngSrc, "_blank");
       };
       setImg("img-us-cn", "us_vs_china_comparison.png");
       setImg("img-ab", "world_a_vs_b_comparison.png");
